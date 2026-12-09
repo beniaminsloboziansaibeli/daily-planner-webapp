@@ -1,23 +1,23 @@
 # Daily Planner — Telegram WebApp
 
-Planificator zilnic care rulează ca **Telegram WebApp**: sarcini, obiective, stare de spirit și statistici, cu animații care te motivează să bifezi.
+A daily planner that runs as a **Telegram WebApp**: tasks, goals, mood and statistics, with animations that make ticking things off feel rewarding.
 
 **Stack:** React 18 · TypeScript · Vite · Tailwind CSS · Framer Motion · i18next · Vitest
 
-## Ce face
-- Adăugare rapidă de sarcini dintr-o frază („mâine 9:00 sală”), editare, bifare cu confetti
-- Vizualizări: agendă, calendar, obiective
-- Jurnal de stare (emoții) și statistici săptămânale
-- Temă întunecată, animații care respectă `prefers-reduced-motion`
-- Interfață în română, rusă și engleză (detectare automată)
-- Se integrează cu Telegram WebApp API (`expand`, `ready`); datele se păstrează în `localStorage`
+## Features
+- Quick add from a sentence (“tomorrow 9:00 gym”), editing, completion with confetti
+- Views: agenda, calendar, goals
+- Mood journal and weekly statistics
+- Dark theme; animations respect `prefers-reduced-motion`
+- Interface in Romanian, Russian and English (auto-detected)
+- Integrates with the Telegram WebApp API (`expand`, `ready`); data is stored in `localStorage`
 
-## Pornire
+## Getting started
 ```bash
 npm install
-npm run dev      # server local
-npm test         # teste (Vitest)
-npm run build    # build de producție în dist/
+npm run dev      # local dev server
+npm test         # tests (Vitest)
+npm run build    # production build in dist/
 ```
 
-Pentru test în Telegram, pune URL-ul build-ului ca Web App URL la un bot.
+To test inside Telegram, set the build URL as the Web App URL of a bot.
