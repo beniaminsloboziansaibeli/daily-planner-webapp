@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { format, startOfMonth, endOfMonth, startOfWeek, endOfWeek, addDays, isSameMonth, isSameDay, addMonths, subMonths, addWeeks } from 'date-fns'
 import { motion } from 'framer-motion'
+import { createPortal } from 'react-dom'
 import { cardEnter } from '../lib/motion'
 import useReducedMotion from '../lib/useReducedMotion'
 import { Task } from '../types'
@@ -19,7 +20,7 @@ type CalendarViewProps = {
 }
 
 export default function CalendarView({ tasks, onAdd, onUpdate, onDelete, moods }: CalendarViewProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [current, setCurrent] = useState<Date>(new Date())
   const [selected, setSelected] = useState<Date>(new Date())
   const [reportOpen, setReportOpen] = useState<boolean>(false)
@@ -60,6 +61,21 @@ export default function CalendarView({ tasks, onAdd, onUpdate, onDelete, moods }
   }
 
   const filteredWeeks = mode === 'month' ? weeks : weekOnly
+  const lang = i18n.language
+  const weekdayNames = weeks[0].map(d => d.toLocaleDateString(lang, { weekday: 'short' }))
+  const title = mode === 'month'
+    ? current.toLocaleDateString(lang, { month: 'long', year: 'numeric' })
+    : current.toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' })
+  // On phones a tap selects the day and lists its tasks under the grid; on wider screens it opens the day report.
+  const pickDay = (day: Date) => {
+    setSelected(day)
+    if (typeof window === 'undefined' || !window.matchMedia || window.matchMedia('(min-width: 640px)').matches) setReportOpen(true)
+  }
+  const moodFor = (d: Date) => {
+    const m = moods?.[format(d, 'yyyy-MM-dd')] as any
+    return m ? (m.emoji || m) : undefined
+  }
+  const selectedTasks = tasksForDate(selected)
 
   const reduced = useReducedMotion()
 
@@ -71,7 +87,7 @@ export default function CalendarView({ tasks, onAdd, onUpdate, onDelete, moods }
           <button onClick={() => setMode('week')} className={`px-3 py-2 rounded ${mode === 'week' ? 'btn-primary text-white' : 'btn-glass'}`}>{t('week')}</button>
           <div className="flex items-center gap-2">
           <button onClick={() => mode === 'month' ? setCurrent(subMonths(current, 1)) : setCurrent(addWeeks(current, -1))} className="p-2 rounded btn-glass" aria-label="Previous">‹</button>
-          <div className="text-lg font-semibold">{mode === 'month' ? format(current, 'MMMM yyyy') : format(current, 'MMM d, yyyy')}</div>
+          <div className="text-lg font-semibold capitalize">{title}</div>
           <button onClick={() => mode === 'month' ? setCurrent(addMonths(current, 1)) : setCurrent(addWeeks(current, 1))} className="p-2 rounded btn-glass" aria-label="Next">›</button>
           </div>
         </div>
@@ -98,49 +114,81 @@ export default function CalendarView({ tasks, onAdd, onUpdate, onDelete, moods }
         </div>
       </div>
 
-      <div className="grid grid-cols-7 gap-2 text-center text-xs text-gray-500 mb-2">
-        {['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => <div key={d}>{d}</div>)}
+      <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs text-gray-500 mb-2">
+        {weekdayNames.map(d => <div key={d} className="truncate">{d}</div>)}
       </div>
 
-      <div className="grid grid-cols-7 gap-2">
+      <div className="grid grid-cols-7 gap-1 sm:gap-2">
         {filteredWeeks.map((week, wi) => (
           <React.Fragment key={wi}>
-                {week.map((day) => {
+            {week.map((day) => {
               const inMonth = isSameMonth(day, current)
               const isSel = isSameDay(day, selected)
+              const isToday = isSameDay(day, new Date())
               const dayTasks = tasksForDate(day)
-              const showDay = showPast ? true : (day >= startOfWeek(new Date()))
+              const mood = showMoods ? moodFor(day) : undefined
               return (
-                <motion.div key={day.toISOString()} onClick={() => { setSelected(day); setReportOpen(true) }} whileHover={reduced ? undefined : { y: -4 }} whileTap={reduced ? undefined : { scale: 0.98 }} transition={reduced ? undefined : { type: 'spring', stiffness: 300, damping: 26 }} className={`relative p-3 rounded-lg cursor-pointer ${inMonth ? 'glass-task' : 'opacity-40'} ${isSel ? 'ring-2 ring-offset-2 ring-indigo-400' : ''}`} aria-label={`Day ${format(day,'d')}`}>
-                  <div className={`w-full h-8 flex items-center justify-center ${isSel ? 'font-semibold' : ''}`}>{format(day,'d')}</div>
-                  <div className="mt-2 space-y-1">
-                    {dayTasks.slice(0,2).map(t => (
-                      <div key={t.id} className="text-[11px] truncate flex items-center gap-2" onClick={(e) => { e.stopPropagation(); setEditing(t) }}>
-                        <span className={`priority-dot ${t.priority} ${t.priority === 'high' ? 'pulse' : ''}`} title={`${t.priority} priority`} aria-label={`${t.priority} priority`} />
-                        <span className="truncate">{t.time ? `${t.time} ` : ''}{t.title}</span>
+                <motion.button type="button" key={day.toISOString()} onClick={() => pickDay(day)} whileHover={reduced ? undefined : { y: -4 }} whileTap={reduced ? undefined : { scale: 0.98 }} transition={reduced ? undefined : { type: 'spring', stiffness: 300, damping: 26 }}
+                  className={`relative min-w-0 min-h-[64px] sm:min-h-[104px] p-1 sm:p-3 rounded-lg text-left cursor-pointer ${inMonth ? 'glass-task' : 'opacity-40'} ${isSel ? 'ring-2 ring-indigo-400' : ''}`}
+                  aria-label={`${format(day, 'yyyy-MM-dd')}, ${dayTasks.length} ${t('tasks_count')}`} aria-pressed={isSel}>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className={`text-sm sm:text-base ${isSel || isToday ? 'font-semibold' : ''} ${isToday ? 'text-cyan-300' : ''}`}>{format(day, 'd')}</span>
+                    {mood && <span className="text-xs sm:text-lg leading-none">{mood}</span>}
+                  </div>
+                  {/* phones: one dot per task (max 3) + count */}
+                  {dayTasks.length > 0 && (
+                    <div className="sm:hidden mt-2 flex items-center gap-0.5 flex-wrap">
+                      {dayTasks.slice(0, 3).map(x => <span key={x.id} className={`priority-dot ${x.priority} ${x.completed ? 'opacity-40' : ''}`} style={{ width: 6, height: 6 }} />)}
+                      {dayTasks.length > 3 && <span className="text-[10px] leading-none text-gray-400">+{dayTasks.length - 3}</span>}
+                    </div>
+                  )}
+                  {/* wider screens: titles */}
+                  <div className="hidden sm:block mt-2 space-y-1">
+                    {dayTasks.slice(0, 2).map(x => (
+                      <div key={x.id} className="text-[11px] truncate flex items-center gap-2" onClick={(e) => { e.stopPropagation(); setEditing(x) }}>
+                        <span className={`priority-dot ${x.priority} ${x.priority === 'high' ? 'pulse' : ''}`} title={`${x.priority} priority`} aria-label={`${x.priority} priority`} />
+                        <span className="truncate">{x.time ? `${x.time} ` : ''}{x.title}</span>
                       </div>
                     ))}
-                    {/* mood indicator for the day */}
-                    {showMoods && moods && moods[format(day,'yyyy-MM-dd')] && (
-                      <div className="absolute top-1 right-2 text-lg">{moods[format(day,'yyyy-MM-dd')]?.emoji || moods[format(day,'yyyy-MM-dd')]}</div>
-                    )}
                     {dayTasks.length > 2 && <div className="text-[11px] text-gray-400">+{dayTasks.length - 2} {t('more')}</div>}
                   </div>
-                </motion.div>
+                </motion.button>
               )
             })}
           </React.Fragment>
         ))}
       </div>
 
+      {/* phones: tasks of the selected day under the grid */}
+      <div className="sm:hidden mt-4">
+        <div className="flex items-center justify-between mb-2">
+          <div className="font-semibold capitalize">{selected.toLocaleDateString(lang, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+          <button type="button" onClick={() => setReportOpen(true)} className="px-3 py-1 rounded btn-glass text-sm">{t('mini_report')}</button>
+        </div>
+        {selectedTasks.length === 0 ? (
+          <div className="text-sm text-muted">{t('no_tasks_short')}</div>
+        ) : (
+          <div className="space-y-2">
+            {selectedTasks.map(x => (
+              <button type="button" key={x.id} onClick={() => setEditing(x)} className="w-full flex items-center gap-2 p-2 rounded-lg glass-task text-left">
+                <span className={`priority-dot ${x.priority} shrink-0`} />
+                <span className={`flex-1 min-w-0 truncate text-sm ${x.completed ? 'line-through text-muted' : ''}`}>{x.title}</span>
+                {x.time && <span className="text-xs text-muted shrink-0">{x.time}</span>}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
       {/* Modal: day mini-report */}
-      {reportOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setReportOpen(false)} />
-          <motion.div initial={{ scale: 0.98, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 24 }} className="z-10 w-11/12 max-w-2xl card-glass p-4">
+      {/* portal: a transformed ancestor would otherwise trap position:fixed */}
+      {reportOpen && createPortal(
+        <div className="fixed inset-0 z-[60] flex items-center justify-center">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setReportOpen(false)} />
+          <motion.div initial={{ scale: 0.98, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 24 }} className="z-10 w-11/12 max-w-2xl max-h-[85vh] overflow-auto rounded-2xl p-4 shadow-2xl border border-white/10" style={{ background: 'var(--bg-2)' }} role="dialog" aria-modal="true">
             <div className="flex items-start justify-between">
               <div>
-                <div className="text-lg font-semibold">{t('mini_report')} — {format(selected,'PPP')}</div>
+                <div className="text-lg font-semibold">{t('mini_report')} — {selected.toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' })}</div>
                 <div className="text-sm text-gray-400">{tasksForDate(selected).length} {t('tasks_planned')}</div>
               </div>
               <div className="flex items-center gap-2">
@@ -149,14 +197,14 @@ export default function CalendarView({ tasks, onAdd, onUpdate, onDelete, moods }
               </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-4">
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <div className="text-sm font-medium mb-2">{t('planned')}</div>
                 <div className="space-y-2 max-h-48 overflow-auto">
-                  {tasksForDate(selected).length === 0 ? <div className="text-sm text-gray-500">{t('no_planned_tasks')}</div> : tasksForDate(selected).map(t => (
-                    <div key={t.id} className="flex items-center justify-between p-2 rounded glass-task">
-                      <div className="text-sm"><strong>{t.time ? `${t.time} ` : ''}</strong>{t.title}</div>
-                      <div className="text-sm">{t.priority}</div>
+                  {tasksForDate(selected).length === 0 ? <div className="text-sm text-gray-500">{t('no_planned_tasks')}</div> : tasksForDate(selected).map(x => (
+                    <div key={x.id} className="flex items-center justify-between gap-2 p-2 rounded glass-task">
+                      <div className="text-sm min-w-0 truncate"><strong>{x.time ? `${x.time} ` : ''}</strong>{x.title}</div>
+                      <div className="text-sm shrink-0">{t(x.priority)}</div>
                     </div>
                   ))}
                 </div>
@@ -211,7 +259,8 @@ export default function CalendarView({ tasks, onAdd, onUpdate, onDelete, moods }
               <AddTaskForm onAdd={(title, time, priority) => onAdd(title, time, priority, format(selected,'yyyy-MM-dd'))} onQuickAdd={() => {}} />
             </div>
           </motion.div>
-        </div>
+        </div>,
+        document.body
       )}
       <EditTaskModal open={!!editing} task={editing} onClose={() => setEditing(null)} onSave={(id,patch) => { onUpdate(id,patch); setEditing(null) }} onDelete={(id) => { onDelete(id); setEditing(null) }} />
     </div>
