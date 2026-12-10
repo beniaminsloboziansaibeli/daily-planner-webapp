@@ -65,21 +65,23 @@ export default function CalendarView({ tasks, onAdd, onUpdate, onDelete, moods }
 
   return (
     <div className="mt-4">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-3">
-          <button onClick={() => setMode('month')} className={`px-3 py-2 rounded ${mode === 'month' ? 'btn-primary text-white' : 'btn-glass'}`}>Month</button>
-          <button onClick={() => setMode('week')} className={`px-3 py-2 rounded ${mode === 'week' ? 'btn-primary text-white' : 'btn-glass'}`}>Week</button>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button onClick={() => setMode('month')} className={`px-3 py-2 rounded ${mode === 'month' ? 'btn-primary text-white' : 'btn-glass'}`}>{t('month')}</button>
+          <button onClick={() => setMode('week')} className={`px-3 py-2 rounded ${mode === 'week' ? 'btn-primary text-white' : 'btn-glass'}`}>{t('week')}</button>
+          <div className="flex items-center gap-2">
           <button onClick={() => mode === 'month' ? setCurrent(subMonths(current, 1)) : setCurrent(addWeeks(current, -1))} className="p-2 rounded btn-glass" aria-label="Previous">‹</button>
           <div className="text-lg font-semibold">{mode === 'month' ? format(current, 'MMMM yyyy') : format(current, 'MMM d, yyyy')}</div>
           <button onClick={() => mode === 'month' ? setCurrent(addMonths(current, 1)) : setCurrent(addWeeks(current, 1))} className="p-2 rounded btn-glass" aria-label="Next">›</button>
+          </div>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <button onClick={() => { setCurrent(new Date()); setSelected(new Date()) }} className="px-3 py-1 rounded btn-primary text-white">Today</button>
-            <label className="ml-2 text-sm flex items-center gap-2"><input type="checkbox" checked={showPast} onChange={() => setShowPast(s => !s)} /> Show past</label>
+            <button onClick={() => { setCurrent(new Date()); setSelected(new Date()) }} className="px-3 py-1 rounded btn-primary text-white">{t('today')}</button>
+            <label className="ml-2 text-sm flex items-center gap-2"><input type="checkbox" checked={showPast} onChange={() => setShowPast(s => !s)} /> {t('showPast')}</label>
           </div>
           <div className="flex items-center gap-3">
-            <label className="ml-2 text-sm flex items-center gap-2"><input type="checkbox" checked={showMoods} onChange={() => setShowMoods(s => !s)} /> Show moods</label>
+            <label className="ml-2 text-sm flex items-center gap-2"><input type="checkbox" checked={showMoods} onChange={() => setShowMoods(s => !s)} /> {t('showMoods')}</label>
             {/** small mood legend */}
             <div className="hidden sm:flex items-center gap-2 text-sm text-gray-500">
               <div className="flex items-center gap-1">😄</div>
@@ -89,9 +91,9 @@ export default function CalendarView({ tasks, onAdd, onUpdate, onDelete, moods }
             </div>
           </div>
           <div className="calendar-legend">
-            <div className="item"><span className="priority-dot high pulse" title="High priority" aria-label="High priority"></span><span>High</span></div>
-            <div className="item"><span className="priority-dot medium" title="Medium priority" aria-label="Medium priority"></span><span>Medium</span></div>
-            <div className="item"><span className="priority-dot low" title="Low priority" aria-label="Low priority"></span><span>Low</span></div>
+            <div className="item"><span className="priority-dot high pulse" title="High priority" aria-label="High priority"></span><span>{t('high')}</span></div>
+            <div className="item"><span className="priority-dot medium" title="Medium priority" aria-label="Medium priority"></span><span>{t('medium')}</span></div>
+            <div className="item"><span className="priority-dot low" title="Low priority" aria-label="Low priority"></span><span>{t('low')}</span></div>
           </div>
         </div>
       </div>

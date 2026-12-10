@@ -218,3 +218,16 @@ body.lock-scroll {
   outline-offset: 2px;
 }
 
+
+/* Form controls follow the theme (white text on white fields was unreadable in dark mode) */
+:root { color-scheme: dark; }
+:root[data-theme='light'] { color-scheme: light; }
+input:not([type='checkbox']):not([type='radio']), select, textarea {
+  background: var(--card-glass);
+  color: var(--text);
+  border-color: rgba(255,255,255,0.12);
+}
+:root[data-theme='light'] input:not([type='checkbox']):not([type='radio']),
+:root[data-theme='light'] select,
+:root[data-theme='light'] textarea { background: #fff; border-color: rgba(20,25,30,0.15); }
+input::placeholder, textarea::placeholder { color: var(--muted); }

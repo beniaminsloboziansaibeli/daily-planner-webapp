@@ -30,9 +30,9 @@ export default function Header({
   const { t } = useTranslation()
 
   return (
-  <header className="w-full px-4 pt-6 pb-2 flex items-center justify-between">
-      <div className="flex items-center gap-3">
-        <div className="flex flex-col">
+  <header className="w-full px-4 pt-6 pb-2 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex items-center gap-3 min-w-0">
+        <div className="flex flex-col min-w-0">
           <h1 className="text-lg font-semibold" style={{ background: 'linear-gradient(90deg,#7ee8fa,#4cc9f0)', WebkitBackgroundClip: 'text', color: 'transparent' }}>
             {t('appTitle')}
           </h1>
@@ -40,14 +40,10 @@ export default function Header({
             {userName ? t('greeting', { name: userName }) : t('greeting', { name: '' })}
           </p>
         </div>
-        {/** today's mood badge placeholder (left side) */}
-        {todayMood && (
-          <div className="ml-3 text-xl">{todayMood}</div>
-        )}
       </div>
 
-      <div className="flex items-center gap-2">
-        <div className="flex items-center mr-3">
+      <div className="flex items-center gap-2 ml-auto">
+        <div className="flex items-center mr-1">
           <div className="flex items-center gap-2">
             <motion.div key={streak} initial={reduced ? undefined : 'hidden'} animate={reduced ? undefined : 'visible'} variants={reduced ? undefined : pop} className="px-3 py-1 rounded-full card-glass text-amber-700 text-sm font-medium shadow-sm" title="Streak">
               🔥 {streak}

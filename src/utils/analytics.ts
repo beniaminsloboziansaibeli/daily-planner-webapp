@@ -22,4 +22,23 @@ export const moodsForWeek = (moods: Record<string,MoodRecord>, refDate: Date = n
   return aggregateMoods(moods, start, end)
 }
 
-export default { aggregateMoods, moodsForWeek }
+
+
+export type DayCount = { date: string; done: number; total: number }
+
+// Tasks per day for the last `days` days (oldest first). A task counts on its `date`,
+// or on the day it was created when it has no date.
+export const tasksPerDay = (tasks: { date?: string; createdAt?: string; completed: boolean }[], refDate: Date = new Date(), days = 7): DayCount[] => {
+  const out: DayCount[] = []
+  for (let i = days - 1; i >= 0; i--) out.push({ date: format(addDays(refDate, -i), 'yyyy-MM-dd'), done: 0, total: 0 })
+  const idx = new Map(out.map((d, i) => [d.date, i]))
+  tasks.forEach(t => {
+    const key = t.date || (t.createdAt ? format(parseISO(t.createdAt), 'yyyy-MM-dd') : undefined)
+    const i = key ? idx.get(key) : undefined
+    if (i === undefined) return
+    out[i].total++
+    if (t.completed) out[i].done++
+  })
+  return out
+}
+export default { aggregateMoods, moodsForWeek, tasksPerDay }

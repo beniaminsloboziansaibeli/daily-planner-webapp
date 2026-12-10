@@ -28,10 +28,10 @@ const AddTaskForm: React.FC<AddTaskFormProps> = ({ onAdd, onQuickAdd }: AddTaskF
 
   return (
   <motion.form onSubmit={submit} initial={reduced ? undefined : 'hidden'} animate={reduced ? undefined : 'visible'} variants={reduced ? undefined : cardEnter} className="space-y-3 card-glass p-3 rounded-lg">
+      <input aria-label="Task title" className="w-full min-w-0 p-3 rounded-lg border" placeholder={t('placeholderQuickAdd') as string} value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)} />
       <div className="flex gap-2">
-  <input aria-label="Task title" className="flex-1 p-3 rounded-lg border" placeholder={t('placeholderQuickAdd') as string} value={title} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTitle(e.target.value)} />
-  <input aria-label="Time" type="time" className="w-28 p-3 rounded-lg border" value={time} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTime(e.target.value)} />
-  <select aria-label="Priority" className="p-3 rounded-lg border" value={priority} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPriority(e.target.value as any)}>
+  <input aria-label="Time" type="time" className="flex-1 min-w-0 p-3 rounded-lg border" value={time} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setTime(e.target.value)} />
+  <select aria-label="Priority" className="flex-1 min-w-0 p-3 rounded-lg border" value={priority} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setPriority(e.target.value as any)}>
           <option value="low">{t('low')}</option>
           <option value="medium">{t('medium')}</option>
           <option value="high">{t('high')}</option>
@@ -39,7 +39,7 @@ const AddTaskForm: React.FC<AddTaskFormProps> = ({ onAdd, onQuickAdd }: AddTaskF
       </div>
       <div className="flex gap-2">
   <motion.button whileTap={{ scale: 0.98 }} type="submit" className="flex-1 py-3 btn-primary rounded-lg">{t('addTask')}</motion.button>
-  <motion.button whileTap={{ scale: 0.98 }} type="button" onClick={() => onQuickAdd(title)} className="px-3 py-3 border rounded-lg btn-glass">Quick</motion.button>
+  <motion.button whileTap={{ scale: 0.98 }} type="button" onClick={() => onQuickAdd(title)} className="px-3 py-3 border rounded-lg btn-glass">{t('quick')}</motion.button>
       </div>
     </motion.form>
   )

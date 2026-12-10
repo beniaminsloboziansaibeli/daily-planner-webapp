@@ -15,10 +15,10 @@
   "high": "High",
   "confirmDelete": "Are you sure you want to delete this?",
   "greatJob": "Great job! You're on fire! 🔥",
-  "sendToBot": "Share with Bot"
-  ,"moodSaved": "Mood saved",
-  "undo": "Undo"
-  ,"settings": "Settings",
+  "sendToBot": "Share with Bot",
+  "moodSaved": "Mood saved",
+  "undo": "Undo",
+  "settings": "Settings",
   "sound": "Sound",
   "reducedMotion": "Reduced motion",
   "language": "Language",
@@ -46,25 +46,33 @@
   "week_of": "Week of",
   "tasks_count": "tasks",
   "no_tasks_short": "No tasks",
-  "expand": "Open"
-  ,"expand_all": "Expand all",
-  "collapse_all": "Collapse all"
-  ,"edit_task":"Edit Task",
-  "time":"Time",
-  "duration_minutes":"Duration (min)",
-  "save":"Save",
-  "cancel":"Cancel",
-  "confirm_delete_task":"Delete task?"
-  ,"tasks":"Tasks"
-  ,"analytics":"Analytics"
-  ,"completionRate":"Completion rate"
-  ,"recentTrends":"Recent trends"
-  ,"chartPlaceholder":"Chart placeholder"
-  ,"home":"Home"
-  ,"viewAll":"View all"
-  ,"upcomingTasks":"Upcoming tasks"
-  ,"remaining":"Remaining"
-  ,"to_complete":"To complete"
-  ,"dailyProgress":"Daily progress"
+  "expand": "Open",
+  "expand_all": "Expand all",
+  "collapse_all": "Collapse all",
+  "edit_task": "Edit Task",
+  "time": "Time",
+  "duration_minutes": "Duration (min)",
+  "save": "Save",
+  "cancel": "Cancel",
+  "confirm_delete_task": "Delete task?",
+  "tasks": "Tasks",
+  "analytics": "Analytics",
+  "completionRate": "Completion rate",
+  "recentTrends": "Recent trends",
+  "home": "Home",
+  "viewAll": "View all",
+  "upcomingTasks": "Upcoming tasks",
+  "remaining": "Remaining",
+  "to_complete": "To complete",
+  "dailyProgress": "Daily progress",
+  "tasksDoneLabel": "Tasks done",
+  "progressOf": "{{done}} of {{total}} tasks",
+  "last7Days": "Completed tasks, last 7 days",
+  "add": "Add",
+  "quick": "Quick",
+  "addGoalPlaceholder": "Add goal (e.g. Drink water)",
+  "month": "Month",
+  "week": "Week",
+  "showPast": "Show past",
+  "showMoods": "Show moods"
 }
- 

@@ -215,19 +215,16 @@ const App: React.FC = () => {
       <main className="mt-4">
   <div className="card-glass shadow-md rounded-xl p-4">
           <div className="flex items-center gap-2 mb-3">
-            <button onClick={() => setView('tasks')} className={`px-3 py-1 rounded ${view === 'tasks' ? 'btn-primary text-white' : 'btn-glass'}`}>Tasks</button>
-            <button onClick={() => setView('calendar')} className={`px-3 py-1 rounded ${view === 'calendar' ? 'btn-primary text-white' : 'btn-glass'}`}>Calendar</button>
-            <button onClick={() => setView('analytics')} className={`px-3 py-1 rounded ${view === 'analytics' ? 'btn-primary text-white' : 'btn-glass'}`}>Analytics</button>
+            <button onClick={() => setView('tasks')} className={`px-3 py-1 rounded ${view === 'tasks' ? 'btn-primary text-white' : 'btn-glass'}`}>{t('tasks')}</button>
+            <button onClick={() => setView('calendar')} className={`px-3 py-1 rounded ${view === 'calendar' ? 'btn-primary text-white' : 'btn-glass'}`}>{t('calendar')}</button>
+            <button onClick={() => setView('analytics')} className={`px-3 py-1 rounded ${view === 'analytics' ? 'btn-primary text-white' : 'btn-glass'}`}>{t('analytics')}</button>
           </div>
           {view === 'home' ? (
             <>
               <div className="grid grid-cols-2 gap-3">
                 <div className="card-glass p-4 rounded-xl">
-                  <div className="flex items-center justify-between">
-                    <div className="text-sm text-muted">{t('today')}</div>
-                    <div className="text-sm text-muted">{t('today')}</div>
-                  </div>
-                  <div className="text-3xl font-bold mt-3">{doneCount}</div>
+                  <div className="text-sm text-muted">{t('today')}</div>
+                  <div className="text-3xl font-bold mt-3">{tasks.length}</div>
                   <div className="text-sm text-muted">{t('tasks_planned')}</div>
                 </div>
                 <div className="card-glass p-4 rounded-xl">
@@ -242,10 +239,7 @@ const App: React.FC = () => {
                   <div className="text-sm text-muted">{Math.round(tasks.length ? (doneCount / tasks.length) * 100 : 0)}%</div>
                 </div>
                 <ProgressBar value={tasks.length ? (doneCount / tasks.length) * 100 : 0} />
-                <div className="flex justify-between text-sm text-muted mt-2">
-                  <div>{doneCount} din {tasks.length} sarcini</div>
-                  <div>+2 față de ieri</div>
-                </div>
+                <div className="text-sm text-muted mt-2">{t('progressOf', { done: doneCount, total: tasks.length })}</div>
               </div>
               <div className="mt-4 flex items-center justify-between">
                 <h3 className="text-lg font-semibold">{t('upcomingTasks')}</h3>
@@ -276,7 +270,7 @@ const App: React.FC = () => {
           ) : view === 'calendar' ? (
             <CalendarView tasks={tasks} onAdd={addTask} onUpdate={updateTask} onDelete={deleteTask} moods={moods} />
           ) : view === 'analytics' ? (
-            <Analytics tasksDone={doneCount} total={tasks.length} />
+            <Analytics tasks={tasks} />
           ) : null}
   </div>
 

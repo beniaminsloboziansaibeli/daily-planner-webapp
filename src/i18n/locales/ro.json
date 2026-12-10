@@ -15,10 +15,10 @@
   "high": "Ridicată",
   "confirmDelete": "Ești sigur că vrei să ștergi asta?",
   "greatJob": "Excelent! Ești în flăcări! 🔥",
-  "sendToBot": "Trimite la Bot"
-  ,"moodSaved": "Starea a fost salvată",
-  "undo": "Anulează"
-  ,"settings": "Setări",
+  "sendToBot": "Trimite la Bot",
+  "moodSaved": "Starea a fost salvată",
+  "undo": "Anulează",
+  "settings": "Setări",
   "sound": "Sunet",
   "reducedMotion": "Mișcare redusă",
   "language": "Limbă",
@@ -30,40 +30,49 @@
   "today": "Azi",
   "calendar": "Calendar",
   "agenda": "Agendă",
-  "weekly_mood": "Starea săptămânii"
-  ,"theme": "Temă",
+  "weekly_mood": "Starea săptămânii",
+  "theme": "Temă",
   "dark": "Întunecat",
-  "light": "Deschis"
-  ,"mini_report": "Mini raport",
+  "light": "Deschis",
+  "mini_report": "Mini raport",
   "tasks_planned": "sarcini planificate",
   "planned": "Planificate",
   "completed": "Finalizate",
   "time_spent": "Timp petrecut",
   "completion": "Finalizare",
   "no_planned_tasks": "Nici o sarcină planificată",
-  "no_completed_tasks": "Nici o sarcină finalizată"
-  ,"close": "Închide",
+  "no_completed_tasks": "Nici o sarcină finalizată",
+  "close": "Închide",
   "week_of": "Săptămâna din",
   "tasks_count": "sarcini",
   "no_tasks_short": "Fără sarcini",
-  "expand": "Deschide"
-  ,"expand_all": "Extinde tot",
-  "collapse_all": "Restrânge tot"
-  ,"edit_task":"Editează sarcină",
-  "time":"Timp",
-  "duration_minutes":"Durată (min)",
-  "save":"Salvează",
-  "cancel":"Anulează",
-  "confirm_delete_task":"Ștergi sarcina?"
-  ,"tasks":"Sarcini"
-  ,"analytics":"Analitică"
-  ,"completionRate":"Rată de finalizare"
-  ,"recentTrends":"Tendințe recente"
-  ,"chartPlaceholder":"Loc pentru grafic"
-  ,"home":"Acasă"
-  ,"viewAll":"Vezi toate"
-  ,"upcomingTasks":"Următoarele sarcini"
-  ,"remaining":"Rămase"
-  ,"to_complete":"De finalizat"
-  ,"dailyProgress":"Progres zilnic"
+  "expand": "Deschide",
+  "expand_all": "Extinde tot",
+  "collapse_all": "Restrânge tot",
+  "edit_task": "Editează sarcină",
+  "time": "Timp",
+  "duration_minutes": "Durată (min)",
+  "save": "Salvează",
+  "cancel": "Anulează",
+  "confirm_delete_task": "Ștergi sarcina?",
+  "tasks": "Sarcini",
+  "analytics": "Analitică",
+  "completionRate": "Rată de finalizare",
+  "recentTrends": "Tendințe recente",
+  "home": "Acasă",
+  "viewAll": "Vezi toate",
+  "upcomingTasks": "Următoarele sarcini",
+  "remaining": "Rămase",
+  "to_complete": "De finalizat",
+  "dailyProgress": "Progres zilnic",
+  "tasksDoneLabel": "Sarcini făcute",
+  "progressOf": "{{done}} din {{total}} sarcini",
+  "last7Days": "Sarcini făcute, ultimele 7 zile",
+  "add": "Adaugă",
+  "quick": "Rapid",
+  "addGoalPlaceholder": "Adaugă un obiectiv (ex. Bea apă)",
+  "month": "Lună",
+  "week": "Săptămână",
+  "showPast": "Arată trecutul",
+  "showMoods": "Arată stările"
 }
