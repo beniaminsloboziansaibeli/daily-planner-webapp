@@ -58,3 +58,7 @@ python daily_planner_bot.py
 ```
 
 Both bots use long polling, so they need no public server of their own; run only one of them per token at a time.
+
+## License
+
+Code: MIT, see [LICENSE](LICENSE).
