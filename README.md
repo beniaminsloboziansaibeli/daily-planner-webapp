@@ -2,6 +2,12 @@
 
 A daily planner that runs as a **Telegram WebApp**: tasks, goals, mood and statistics, with animations that make ticking things off feel rewarding. A small Telegram bot opens it from any chat.
 
+<p align="center">
+  <img src="docs/screenshots/tasks-and-calendar.webp" alt="Two phone screens of the planner in dark theme: the task list with quick add, times, Morning/Afternoon/Evening tags and priorities, and the month calendar with mood emojis and task markers" width="560">
+</p>
+
+*Local build with demo data, 390 px wide.*
+
 **Stack:** React 18 · TypeScript · Vite · Tailwind CSS · Framer Motion · i18next · Vitest · Node.js bot (node-telegram-bot-api) · optional Python bot (python-telegram-bot)
 
 ## Features
